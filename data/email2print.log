@@ -1,0 +1,24 @@
+2026-03-18 11:45:55,014 [INFO] email2print worker starting in loop mode
+2026-03-18 11:45:55,014 [INFO] email2print worker starting in loop mode
+2026-03-18 11:45:55,015 [INFO] Using config: /app/data/email2print-runtime.json
+2026-03-18 11:45:55,015 [INFO] Using config: /app/data/email2print-runtime.json
+2026-03-18 11:45:55,015 [INFO] Using state file: /app/data/email2print-state.json
+2026-03-18 11:45:55,015 [INFO] Using state file: /app/data/email2print-state.json
+2026-03-18 11:45:55,015 [INFO] Using log file: /app/data/email2print.log
+2026-03-18 11:45:55,015 [INFO] Using log file: /app/data/email2print.log
+2026-03-18 11:45:55,016 [INFO] Starting email2print mailbox check for koszhome@gmail.com
+2026-03-18 11:45:55,016 [INFO] Starting email2print mailbox check for koszhome@gmail.com
+2026-03-18 11:45:56,214 [INFO] Found 0 unseen messages
+2026-03-18 11:45:56,214 [INFO] Found 0 unseen messages
+2026-03-18 11:45:56,423 [INFO] Sleeping 60s before next mailbox check.
+2026-03-18 11:45:56,423 [INFO] Sleeping 60s before next mailbox check.
+2026-03-18 11:46:56,426 [INFO] Starting email2print mailbox check for koszhome@gmail.com
+2026-03-18 11:46:56,426 [INFO] Starting email2print mailbox check for koszhome@gmail.com
+2026-03-18 11:46:58,044 [INFO] Found 0 unseen messages
+2026-03-18 11:46:58,044 [INFO] Found 0 unseen messages
+2026-03-18 11:46:58,308 [INFO] Sleeping 60s before next mailbox check.
+2026-03-18 11:46:58,308 [INFO] Sleeping 60s before next mailbox check.
+2026-03-18 11:47:57,289 [INFO] Received signal 15, shutting down email2print worker
+2026-03-18 11:47:57,289 [INFO] Received signal 15, shutting down email2print worker
+2026-03-18 11:47:57,305 [INFO] email2print worker stopped
+2026-03-18 11:47:57,305 [INFO] email2print worker stopped

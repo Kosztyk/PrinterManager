@@ -1,0 +1,6 @@
+ktor:
+    application:
+        modules:
+            - com.pswidersk.ApplicationKt.module
+    deployment:
+        port: ${KTOR_PORT:8080}

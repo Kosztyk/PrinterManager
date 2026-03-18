@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Printamos - Login</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/styles.css?v=@buildId@" rel="stylesheet">
+</head>
+<body class="app-theme">
+  <div class="container py-5 app-shell">
+    <div class="row justify-content-center g-4">
+      <div class="col-12 col-lg-5">
+        <div class="card auth-card h-100">
+          <div class="card-body p-4">
+            <h1 class="h3 mb-3">Printamos Login</h1>
+            <p class="text-muted mb-4">Sign in to manage printing, Email2Print, and users.</p>
+            <div id="pageAlert" class="alert d-none"></div>
+            <form id="loginForm" class="row g-3">
+              <div class="col-12">
+                <label class="form-label" for="username">Username or email</label>
+                <input class="form-control" id="username" required>
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="password">Password</label>
+                <input class="form-control" id="password" type="password" required>
+              </div>
+              <div class="col-12 d-grid">
+                <button class="btn btn-primary" type="submit">Login</button>
+              </div>
+              <div class="col-12 text-center">
+                <a href="/forgot-password.html">Forgot password?</a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-lg-5" id="bootstrapCardWrap" hidden>
+        <div class="card auth-card h-100">
+          <div class="card-body p-4">
+            <h2 class="h4 mb-3">Create first admin user</h2>
+            <p class="text-muted mb-4">This is visible only until the first user exists in the database.</p>
+            <form id="bootstrapUserForm" class="row g-3">
+              <div class="col-12">
+                <label class="form-label" for="bootstrapUsername">Username</label>
+                <input class="form-control" id="bootstrapUsername">
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="bootstrapEmail">Email</label>
+                <input class="form-control" id="bootstrapEmail" type="email">
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="bootstrapPassword">Password</label>
+                <input class="form-control" id="bootstrapPassword" type="password">
+              </div>
+              <div class="col-12 d-grid">
+                <button class="btn btn-outline-primary" type="submit">Create admin user</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="/theme.js?v=@buildId@"></script>
+  <script src="/login.js?v=@buildId@"></script>
+</body>
+</html>

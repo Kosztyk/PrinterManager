@@ -1,0 +1,77 @@
+openapi: "3.0.3"
+info:
+  title: "Printamos API"
+  description: "Upload printing plus integrated Email2Print management"
+  version: "1.0.0"
+servers:
+  - url: "/api/v1"
+paths:
+  /printers:
+    get:
+      summary: Lists all available printers
+      tags: [Printers]
+      responses:
+        '200':
+          description: List of available printers
+  /print-job:
+    post:
+      summary: Uploads and prints a file
+      tags: [Print Jobs]
+      responses:
+        '200':
+          description: Print job sent successfully
+  /email2print/config:
+    get:
+      summary: Gets Email2Print configuration
+      tags: [Email2Print]
+      responses:
+        '200':
+          description: Current config
+    put:
+      summary: Updates Email2Print configuration
+      tags: [Email2Print]
+      responses:
+        '200':
+          description: Updated config
+  /email2print/status:
+    get:
+      summary: Gets Email2Print worker status
+      tags: [Email2Print]
+      responses:
+        '200':
+          description: Current worker status
+  /email2print/logs:
+    get:
+      summary: Gets recent Email2Print logs
+      tags: [Email2Print]
+      responses:
+        '200':
+          description: Recent logs
+  /email2print/start:
+    post:
+      summary: Starts Email2Print worker
+      tags: [Email2Print]
+      responses:
+        '200':
+          description: Worker started
+  /email2print/stop:
+    post:
+      summary: Stops Email2Print worker
+      tags: [Email2Print]
+      responses:
+        '200':
+          description: Worker stopped
+  /email2print/restart:
+    post:
+      summary: Restarts Email2Print worker
+      tags: [Email2Print]
+      responses:
+        '200':
+          description: Worker restarted
+  /email2print/check-now:
+    post:
+      summary: Runs a one-shot mailbox check
+      tags: [Email2Print]
+      responses:
+        '200':
+          description: Mailbox check completed

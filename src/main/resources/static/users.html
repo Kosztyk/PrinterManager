@@ -1,0 +1,24 @@
+
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Printamos - Users</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"><link href="/styles.css?v=@buildId@" rel="stylesheet"></head>
+<body class="app-theme"><div class="container py-4 app-shell"><header class="page-header"><div class="page-header-copy"><h1>Users</h1><p>Create, delete, and update user accounts.</p></div><div class="page-header-actions">
+            <nav class="nav app-nav">
+                <a class="nav-link" href="/index.html">Upload & Print</a>
+                <a class="nav-link" href="/email2print.html">Email2Print</a>
+                <a class="nav-link" href="/api.html">API</a>
+                <a class="nav-link active" href="/users.html">Users</a>
+                <a class="nav-link" href="#" data-cups-admin-link target="_blank" rel="noreferrer">CUPS Admin</a>
+            </nav>
+            <div class="theme-toggle-wrap">
+                <input class="theme-toggle-input" type="checkbox" id="themeToggle" data-theme-toggle aria-label="Toggle theme">
+                <label class="theme-toggle" for="themeToggle">
+                    <span class="theme-toggle-icon" aria-hidden="true" data-theme-icon>🌙</span>
+                    <span class="theme-toggle-text" data-theme-label>Dark</span>
+                </label>
+            </div>
+            <a class="nav-link header-action-link" href="#" data-logout-link>Logout</a>
+        </div>
+    </header>
+<div id="pageAlert" class="alert d-none"></div>
+<div class="row g-4"><div class="col-12 col-lg-5"><div class="card"><div class="card-header">Create user</div><div class="card-body"><form id="createUserForm" class="row g-3"><div class="col-12"><label class="form-label">Username</label><input id="newUsername" class="form-control" required></div><div class="col-12"><label class="form-label">Email</label><input id="newEmail" class="form-control" type="email" required></div><div class="col-md-6"><label class="form-label">Password</label><input id="newPassword" class="form-control" type="password" required></div><div class="col-md-6"><label class="form-label">Role</label><select id="newRole" class="form-select"><option value="user">User</option><option value="admin">Admin</option></select></div><div class="col-12 d-grid"><button class="btn btn-primary" type="submit">Create user</button></div></form></div></div></div><div class="col-12 col-lg-7"><div class="card"><div class="card-header">Existing users</div><div class="card-body"><div class="table-responsive"><table class="table" id="usersTable"><thead><tr><th>ID</th><th>User</th><th>Email</th><th>Role</th><th>Active</th><th>Actions</th></tr></thead><tbody></tbody></table></div></div></div></div></div></div>
+<script src="/theme.js?v=@buildId@"></script><script src="/auth.js"></script><script src="/users.js"></script></body></html>

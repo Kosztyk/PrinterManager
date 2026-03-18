@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Printamos - API</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui.css">
+  <link href="/styles.css?v=@buildId@" rel="stylesheet">
+</head>
+<body class="app-theme">
+  <div class="container py-4 app-shell">
+    <header class="page-header">
+      <div class="page-header-copy">
+        <h1>API</h1>
+        <p>Interactive API documentation for printers, print jobs, and Email2Print.</p>
+      </div>
+      <div class="page-header-actions">
+            <nav class="nav app-nav">
+                <a class="nav-link" href="/index.html">Upload & Print</a>
+                <a class="nav-link" href="/email2print.html">Email2Print</a>
+                <a class="nav-link active" href="/api.html">API</a>
+                <a class="nav-link" href="/users.html">Users</a>
+                <a class="nav-link" href="#" data-cups-admin-link target="_blank" rel="noreferrer">CUPS Admin</a>
+            </nav>
+            <div class="theme-toggle-wrap">
+                <input class="theme-toggle-input" type="checkbox" id="themeToggle" data-theme-toggle aria-label="Toggle theme">
+                <label class="theme-toggle" for="themeToggle">
+                    <span class="theme-toggle-icon" aria-hidden="true" data-theme-icon>🌙</span>
+                    <span class="theme-toggle-text" data-theme-label>Dark</span>
+                </label>
+            </div>
+            <a class="nav-link header-action-link" href="#" data-logout-link>Logout</a>
+        </div>
+    </header>
+
+    <div class="swagger-shell">
+      <div id="swagger-ui"></div>
+    </div>
+  </div>
+
+  <script src="/theme.js?v=@buildId@"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui-bundle.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui-standalone-preset.js"></script>
+  <script>
+    window.ui = SwaggerUIBundle({
+      url: '/docs/documentation.yaml',
+      dom_id: '#swagger-ui',
+      deepLinking: true,
+      presets: [SwaggerUIBundle.presets.apis, SwaggerUIStandalonePreset],
+      layout: 'BaseLayout',
+      docExpansion: 'list',
+      displayRequestDuration: true,
+      tryItOutEnabled: true
+    });
+  </script>
+<script src="/auth.js"></script>
+</body>
+</html>

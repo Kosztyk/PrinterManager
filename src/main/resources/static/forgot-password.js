@@ -1,0 +1,3 @@
+
+(function(){ const form=document.getElementById('forgotForm'); const alertBox=document.getElementById('pageAlert'); function show(msg,kind='success'){alertBox.className=`alert alert-${kind}`; alertBox.textContent=msg; alertBox.classList.remove('d-none');}
+ form.addEventListener('submit', async (e)=>{e.preventDefault(); try { const resp=await fetch('/auth/forgot-password',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({usernameOrEmail:document.getElementById('usernameOrEmail').value})}); const data=await resp.json(); show(data.message||'If the account exists, a reset email was sent', resp.ok?'success':'danger'); } catch(err){show(err.message||String(err),'danger');}});})();

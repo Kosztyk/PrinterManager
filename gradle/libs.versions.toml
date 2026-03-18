@@ -1,0 +1,50 @@
+
+[versions]
+kotlin = "2.3.10"
+ktor = "3.4.1"
+logback = "1.5.32"
+axiom = "1.21.1"
+hikari = "6.3.0"
+postgresql = "42.7.8"
+angusMail = "2.0.4"
+angusActivation = "2.0.2"
+
+[libraries]
+ktor-server-cors = { module = "io.ktor:ktor-server-cors", version.ref = "ktor" }
+ktor-server-content-negotiation = { module = "io.ktor:ktor-server-content-negotiation", version.ref = "ktor" }
+ktor-server-core = { module = "io.ktor:ktor-server-core", version.ref = "ktor" }
+ktor-serialization-jackson = { module = "io.ktor:ktor-serialization-jackson", version.ref = "ktor" }
+ktor-server-csrf = { module = "io.ktor:ktor-server-csrf", version.ref = "ktor" }
+ktor-server-swagger = { module = "io.ktor:ktor-server-swagger", version.ref = "ktor" }
+ktor-server-netty = { module = "io.ktor:ktor-server-netty", version.ref = "ktor" }
+ktor-server-config-yaml = { module = "io.ktor:ktor-server-config-yaml", version.ref = "ktor" }
+ktor-server-status-pages = { module = "io.ktor:ktor-server-status-pages", version.ref = "ktor" }
+ktor-server-test-host = { module = "io.ktor:ktor-server-test-host", version.ref = "ktor" }
+ktor-server-sessions = { module = "io.ktor:ktor-server-sessions", version.ref = "ktor" }
+logback-classic = { module = "ch.qos.logback:logback-classic", version.ref = "logback" }
+kotlin-test-junit = { module = "org.jetbrains.kotlin:kotlin-test-junit", version.ref = "kotlin" }
+hikari = { module = "com.zaxxer:HikariCP", version.ref = "hikari" }
+postgresql = { module = "org.postgresql:postgresql", version.ref = "postgresql" }
+jbcrypt = { module = "org.mindrot:jbcrypt", version = "0.4" }
+angus-mail = { module = "org.eclipse.angus:angus-mail", version.ref = "angusMail" }
+angus-activation = { module = "org.eclipse.angus:angus-activation", version.ref = "angusActivation" }
+
+[plugins]
+kotlin-plugin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+ktor = { id = "io.ktor.plugin", version.ref = "ktor" }
+axiom-release = { id = "pl.allegro.tech.build.axion-release", version.ref = "axiom" }
+
+[bundles]
+ktor = [
+    "ktor-server-cors",
+    "ktor-server-content-negotiation",
+    "ktor-server-core",
+    "ktor-serialization-jackson",
+    "ktor-server-csrf",
+    "ktor-server-swagger",
+    "ktor-server-netty",
+    "ktor-server-config-yaml",
+    "ktor-server-status-pages",
+    "ktor-server-sessions"
+]

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Printamos - Email2Print</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/styles.css?v=@buildId@" rel="stylesheet">
+</head>
+<body class="app-theme">
+  <div class="container py-4 app-shell">
+    <header class="page-header">
+      <div class="page-header-copy">
+        <h1>Email2Print</h1>
+        <p>Manage mailbox polling, allowed senders, attachment types, and worker status.</p>
+      </div>
+      <div class="page-header-actions">
+            <nav class="nav app-nav">
+                <a class="nav-link" href="/index.html">Upload & Print</a>
+                <a class="nav-link active" href="/email2print.html">Email2Print</a>
+                <a class="nav-link" href="/api.html">API</a>
+                <a class="nav-link" href="/users.html">Users</a>
+                <a class="nav-link" href="#" data-cups-admin-link target="_blank" rel="noreferrer">CUPS Admin</a>
+            </nav>
+            <div class="theme-toggle-wrap">
+                <input class="theme-toggle-input" type="checkbox" id="themeToggle" data-theme-toggle aria-label="Toggle theme">
+                <label class="theme-toggle" for="themeToggle">
+                    <span class="theme-toggle-icon" aria-hidden="true" data-theme-icon>🌙</span>
+                    <span class="theme-toggle-text" data-theme-label>Dark</span>
+                </label>
+            </div>
+            <a class="nav-link header-action-link" href="#" data-logout-link>Logout</a>
+        </div>
+    </header>
+
+    <div id="pageAlert" class="alert d-none" role="alert"></div>
+
+    <form id="email2printForm" class="row g-4">
+      <div class="col-12 col-lg-6">
+        <div class="card h-100">
+          <div class="card-header">Mailbox</div>
+          <div class="card-body row g-3">
+            <div class="col-12 form-check form-switch">
+              <input class="form-check-input" type="checkbox" id="enabled">
+              <label class="form-check-label" for="enabled">Enable Email2Print worker</label>
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="emailAccount">Email account</label>
+              <input class="form-control" id="emailAccount" type="email" autocomplete="username">
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="emailPassword">Email password</label>
+              <input class="form-control" id="emailPassword" type="password" autocomplete="current-password" placeholder="Leave blank to keep current password">
+            </div>
+            <div class="col-md-8">
+              <label class="form-label" for="imapServer">IMAP server</label>
+              <input class="form-control" id="imapServer" type="text" placeholder="imap.gmail.com">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="imapPort">IMAP port</label>
+              <input class="form-control" id="imapPort" type="number" min="1" max="65535">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-6">
+        <div class="card h-100">
+          <div class="card-header">SMTP confirmation</div>
+          <div class="card-body row g-3">
+            <div class="col-md-6">
+              <label class="form-label" for="smtpUsername">SMTP username</label>
+              <input class="form-control" id="smtpUsername" type="text">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="smtpPassword">SMTP password</label>
+              <input class="form-control" id="smtpPassword" type="password" placeholder="Leave blank to keep current password">
+            </div>
+            <div class="col-md-8">
+              <label class="form-label" for="smtpServer">SMTP server</label>
+              <input class="form-control" id="smtpServer" type="text" placeholder="smtp.gmail.com">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="smtpPort">SMTP port</label>
+              <input class="form-control" id="smtpPort" type="number" min="1" max="65535">
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="fromAddress">From address</label>
+              <input class="form-control" id="fromAddress" type="email">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-6">
+        <div class="card h-100">
+          <div class="card-header">Print settings</div>
+          <div class="card-body row g-3">
+            <div class="col-md-6">
+              <label class="form-label" for="printerName">Printer</label>
+              <select class="form-select" id="printerName" data-printer-select="true">
+                <option value="" selected disabled>Loading printers...</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="sleepTime">Sleep time (seconds)</label>
+              <input class="form-control" id="sleepTime" type="number" min="5">
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="confirmSubject">Confirmation subject</label>
+              <input class="form-control" id="confirmSubject" type="text">
+            </div>
+            <div class="col-md-6 form-check form-switch ms-2">
+              <input class="form-check-input" type="checkbox" id="printEmailBody">
+              <label class="form-check-label" for="printEmailBody">Print email body</label>
+            </div>
+            <div class="col-md-6 form-check form-switch ms-2">
+              <input class="form-check-input" type="checkbox" id="detailedConfirmation">
+              <label class="form-check-label" for="detailedConfirmation">Detailed confirmation</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-6">
+        <div class="card h-100">
+          <div class="card-header">Filters</div>
+          <div class="card-body row g-3">
+            <div class="col-12">
+              <label class="form-label" for="allowedSenders">Allowed senders</label>
+              <textarea class="form-control" id="allowedSenders" rows="4" placeholder="One address per line or comma-separated"></textarea>
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="securityWord">Security word override</label>
+              <input class="form-control" id="securityWord" type="text" placeholder="Optional phrase in email body that allows attachment printing for non-allowed senders">
+              <div class="form-text">When set, a non-allowed sender can still print attachments only if this exact phrase appears in the email body.</div>
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="allowedAttachmentTypes">Allowed attachment types</label>
+              <input class="form-control" id="allowedAttachmentTypes" type="text" placeholder="pdf,txt,doc,docx,ppt,pptx,xml,xmlx,jpg,jpeg,png">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 d-flex flex-wrap gap-2">
+        <button type="submit" class="btn btn-primary">Save</button>
+        <button type="button" id="saveRestartBtn" class="btn btn-outline-primary">Save & Restart</button>
+        <button type="button" id="startBtn" class="btn btn-success">Start Worker</button>
+        <button type="button" id="stopBtn" class="btn btn-outline-danger">Stop Worker</button>
+        <button type="button" id="checkNowBtn" class="btn btn-outline-secondary">Check Now</button>
+        <button type="button" id="reloadLogsBtn" class="btn btn-outline-dark">Reload Logs</button>
+      </div>
+    </form>
+
+    <div class="mt-4 status-grid" id="statusGrid">
+      <div class="status-item"><div class="small">Running</div><div id="statusRunning">—</div></div>
+      <div class="status-item"><div class="small">PID</div><div id="statusPid">—</div></div>
+      <div class="status-item"><div class="small">Last mailbox check</div><div id="statusLastCheck">—</div></div>
+      <div class="status-item"><div class="small">Last successful print</div><div id="statusLastPrint">—</div></div>
+      <div class="status-item"><div class="small">Last processed sender</div><div id="statusLastSender">—</div></div>
+      <div class="status-item"><div class="small">Last printed files</div><div id="statusLastFiles">—</div></div>
+      <div class="status-item"><div class="small">Last error</div><div id="statusLastError">—</div></div>
+    </div>
+
+    <div class="card mt-4">
+      <div class="card-header">Recent worker logs</div>
+      <div class="card-body">
+        <pre id="logOutput" class="logs mb-0">Loading logs...</pre>
+      </div>
+    </div>
+  </div>
+
+  <script src="/theme.js?v=@buildId@"></script>
+  <script src="/auth.js?v=@buildId@"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/printers.js?v=@buildId@"></script>
+  <script src="/email2print.js?v=@buildId@"></script>
+</body>
+</html>
