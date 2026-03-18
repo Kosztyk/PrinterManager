@@ -1,3 +1,6 @@
+
+<img width="48" height="48" alt="favicon" src="https://github.com/user-attachments/assets/a1cf055c-bc18-4486-a952-e6f024f0324b" />
+
 # Printamos Email2Print
 
 Printamos Email2Print is a self-hosted printing gateway that combines a web interface, CUPS integration, email-to-print workflows, user management, API access, and optional antivirus scanning before printing.
@@ -27,6 +30,9 @@ Typical use cases:
 - Optional ClamAV scanning before printing
 - Persistent app data and configuration directories
 - PostgreSQL backend support
+
+<img width="1343" height="579" alt="Screenshot 2026-03-18 at 12 24 03" src="https://github.com/user-attachments/assets/9c1991a5-c14a-4606-80bb-751748b79f45" />
+
 
 ## Requirements
 
